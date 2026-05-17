@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Student Portal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+
+/* Login Page */
+.login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.login-box{
+background:white;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+.login-box button{
+width:100%;
+padding:10px;
+background:#0072ff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* Dashboard */
+.dashboard{
+display:none;
+height:100vh;
+display:flex;
+}
+
+/* Sidebar */
+.sidebar{
+width:220px;
+background:#111;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:10px;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#0072ff;
+}
+
+/* Main */
+.main{
+flex:1;
+padding:20px;
+background:#f4f6f9;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+margin:10px 0;
+width:100%;
+}
+
+button{
+padding:10px;
+background:#0072ff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+/* Table */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#0072ff;
+color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="loginPage">
+<div class="login-box">
+<h2>Login</h2>
+<input type="text" id="user" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+<div class="sidebar">
+<h2>Portal</h2>
+<a href="#">Dashboard</a>
+<a href="#">Register</a>
+<a href="#">Students</a>
+<a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+
+<div class="card">
+<h2>Dashboard</h2>
+<p>Total Students: <span id="total">0</span></p>
+</div>
+
+<div class="card">
+<h2>Add Student</h2>
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="course" placeholder="Course">
+<input type="number" id="marks" placeholder="Marks">
+<button onclick="addStudent()">Add</button>
+</div>
+
+<div class="card">
+<h2>Student List</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Course</th>
+<th>Marks</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="table"></tbody>
+</table>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("data")) || [];
+
+/* Login */
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="admin" && p==="123"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="flex";
+render();
+}else{
+alert("Wrong login");
+}
+}
+
+/* Logout */
+function logout(){
+location.reload();
+}
+
+/* Add Student */
+function addStudent(){
+let name=document.getElementById("name").value;
+let course=document.getElementById("course").value;
+let marks=document.getElementById("marks").value;
+
+students.push({name,course,marks});
+localStorage.setItem("data",JSON.stringify(students));
+render();
+}
+
+/* Render */
+function render(){
+let html="";
+students.forEach((s,i)=>{
+html+=`<tr>
+<td>${s.name}</td>
+<td>${s.course}</td>
+<td>${s.marks}</td>
+<td><button onclick="del(${i})">Delete</button></td>
+</tr>`;
+});
+document.getElementById("table").innerHTML=html;
+document.getElementById("total").innerText=students.length;
+}
+
+/* Delete */
+function del(i){
+students.splice(i,1);
+localStorage.setItem("data",JSON.stringify(students));
+render();
+}
+</script>
+
+</body>
+</html>
